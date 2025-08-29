@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Portfolio</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@picocss/pico@1/css/pico.min.css"
+    />
+    <style>
+      body {
+        background-color: #0d0d0d;
+        color: #e0e0e0;
+        font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+      }
+
+      h1, h2, h3 {
+        color: #f5f5f5;
+        font-weight: 300;
+        letter-spacing: 1px;
+        margin-bottom: 1rem;
+      }
+
+      nav, footer {
+        background: #111;
+      }
+
+      nav ul li strong {
+        font-size: 1.3rem;
+        color: #c0c0c0;
+        font-weight: 500;
+      }
+
+      a {
+        color: #b0b0b0;
+        text-decoration: none;
+      }
+
+      a:hover {
+        color: #ffffff;
+      }
+
+      main.container {
+        padding: 5rem 0;
+      }
+
+      section {
+        margin-bottom: 6rem;
+      }
+
+      .about-section {
+        text-align: left;
+      }
+
+      .about-grid {
+        display: grid;
+        grid-template-columns: 1fr 2fr;
+        gap: 3rem;
+        align-items: start;
+      }
+
+      .about-photo img {
+        width: 100%;
+        max-width: 250px;
+        border-radius: 8px;
+        border: 2px solid #333;
+        box-shadow: 0 8px 20px rgba(255,255,255,0.05);
+      }
+
+      .about-content {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+      }
+
+      .about-path ul {
+        list-style: none;
+        padding: 0;
+      }
+
+      .about-path li {
+        margin-bottom: 0.7rem;
+        padding-left: 1.2rem;
+        position: relative;
+        color: #ccc;
+      }
+
+      .about-path li::before {
+        position: absolute;
+        left: 0;
+        color: #999;
+      }
+
+      .about-text p {
+        color: #bbb;
+        padding: 0;
+      }
+
+      .about-text li {
+        margin-bottom: 0.7rem;
+        padding-left: 1.2rem;
+        position: relative;
+        color: #ccc;
+      }
+
+      .about-text li::before {
+        position: absolute;
+        left: 0;
+        color: #999;
+      }
+
+      @media (max-width: 768px) {
+        .about-grid {
+          grid-template-columns: 1fr;
+          text-align: center;
+        }
+        .about-photo {
+          margin-bottom: 2rem;
+        }
+      }
+
+      .skills {
+        text-align: center;
+      }
+
+      .skills-list {
+        display: flex;
+        justify-content: center;
+        gap: 2rem;
+        flex-wrap: wrap;
+        margin-bottom: 3rem;
+      }
+
+      .skills-list span {
+        background: #1a1a1a;
+        padding: 0.8rem 1.5rem;
+        border-radius: 4px;
+        border: 1px solid #333;
+        color: #ccc;
+      }
+
+      .stats {
+        display: flex;
+        justify-content: center;
+        gap: 3rem;
+        flex-wrap: wrap;
+      }
+
+      .stat {
+        text-align: center;
+      }
+
+      .stat-number {
+        font-size: 2.5rem;
+        font-weight: bold;
+        color: #f5f5f5;
+      }
+
+      .project-gallery {
+        display: grid;
+        gap: 2rem;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      }
+
+      .project-card {
+        background: #111;
+        padding: 1.5rem;
+        border-radius: 8px;
+        border: 1px solid #333;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        cursor: pointer;
+      }
+
+      .project-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(255,255,255,0.1);
+      }
+
+      .project-card img {
+        width: 100%;
+        border-radius: 6px;
+        margin-bottom: 1rem;
+      }
+
+      .project-card h3 {
+        margin: 0.5rem 0;
+        color: #e0e0e0;
+      }
+
+      .project-card p {
+        color: #aaa;
+        font-size: 0.9rem;
+      }
+
+      /* Styles pour la popup */
+.modal {
+  display: none; /* caché par défaut */
+  position: fixed;
+  z-index: 1000; /* au-dessus de tout */
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto; /* scroll si contenu trop grand */
+  background-color: rgba(0, 0, 0, 0.85); /* fond semi-transparent */
+  justify-content: center;
+  align-items: center;
+  animation: fadeIn 0.3s ease;
+}
+
+.modal-content {
+  background-color: #1a1a1a;
+  padding: 2rem;
+  border-radius: 8px;
+  max-width: 900px;       /* largeur max */
+  width: 90%;
+  max-height: 90vh;       /* hauteur max : 90% de l'écran */
+  overflow-y: auto;       /* scroll si contenu trop grand */
+  text-align: center;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+  position: relative;
+}
+
+/* Les images s'adaptent à la largeur dispo */
+#modalImagesContainer {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* 2 colonnes */
+  gap: 1rem; /* espace entre les images */
+  margin-top: 1rem;
+}
+
+#modalImagesContainer img {
+  width: 100%;   
+  height: auto;       /* occupe toute la largeur de la cellule */
+  max-height: 60vh;     /* limite hauteur */
+  object-fit: contain;  /* garde les proportions */
+  border-radius: 6px;
+}
+
+
+
+img {
+  max-width: 100%;
+  height: auto;
+  border-style: none;
+}
+
+.project-card img {
+  width: 100%;
+  border-radius: 6px;
+  margin-bottom: 1rem;
+}
+
+/* Image et vidéo dans la modale */
+.modal-content img,
+.modal-content iframe {
+  width: 100%;
+  max-height: 40vh;   /* agrandi par rapport à ton ancien code */
+  object-fit: contain;
+  border-radius: 6px;
+  margin-bottom: 1rem;
+}
+
+/* Bouton fermer */
+.modal .close {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  font-size: 2rem;
+  color: #ccc;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.modal .close:hover {
+  color: #fff;
+}
+
+/* Animation ouverture */
+@keyframes fadeIn {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}
+
+/* Formulaires */
+form input,
+form button {
+  background: #1a1a1a;
+  border: 1px solid #444;
+  color: #e0e0e0;
+}
+
+form input::placeholder {
+  color: #888;
+}
+
+form button {
+  background: #2a2a2a;
+  color: #d0d0d0;
+  border: 1px solid #555;
+  transition: background 0.3s, color 0.3s;
+}
+
+form button:hover {
+  background: #444;
+  color: #fff;
+}
+
+/* Footer */
+footer {
+  padding: 2rem 0;
+  text-align: center;
+  color: #777;
+  border-top: 1px solid #333;
+}
+
+footer a {
+  color: #999;
+}
+
+footer a:hover {
+  color: #fff;
+}
+
+/* Texte détaillé dans la modale */
+.modal-details {
+  margin-top: 1rem;
+  text-align: left;
+  color: #ccc;
+  line-height: 1.6;
+}
+    </style>
+  </head>
+  <body>
+    <nav class="container-fluid">
+      <ul>
+        <li><strong>Mon Portfolio</strong></li>
+      </ul>
+      <ul>
+        <li><a href="#about">À propos</a></li>
+        <li><a href="#skills">Compétences</a></li>
+        <li><a href="#projects">Projets</a></li>
+        <li><a href="#contact" role="button">Contact</a></li>
+      </ul>
+    </nav>
+
+    <!-- Contenu principal -->
+    <main class="container">
+      <!-- Section Présentation -->
+      <section id="about" class="about-section">
+        <h2>À propos de moi</h2>
+        <div class="about-grid">
+          <!-- Photo -->
+          <div class="about-photo">
+            <img src="photoprofil.jpg" alt="Photo de profil" />
+          </div>
+
+          <!-- Parcours + Texte -->
+          <div class="about-content">
+            <!-- Parcours -->
+            <div class="about-path">
+              <h3>Parcours</h3>
+              <ul>
+                <li>Lycée : Optention du Bac options NSI (Numérique et Science Informatique) et Mathématiques</li>
+                <li>BUT Informatique : En cours d'obtention de mon diplôme Bac + 3 en informatique</li>
+                <li>Stage 2ème année : Stage en développement web au sein de Progest 43, développement de solutions de gestion d'entreprise, consolidant mes compétences en développement d'applications web.</li>
+                <li>Experience internationale : Semestre d'échange au Québec permettant d'apprendre de nouvelles compétences techniques dans une nouvelle culture enrichissante et dynamique</li>
+                <li>Stage 3ème année : Stage en développement web au sein de GIE UNIGESTION, développement de solutions informatique pour de l'expertise comptable, conseil et juridique, consolidant mes compétences de gestion de projet et de développement.</li> 
+              </ul>
+            </div>
+
+            <!-- À propos -->
+            <div class="about-text">
+              <h3>Qui suis-je ?</h3>
+              <ul>
+                <li>Passionné d'informatique et voyageur, j'aime programmer au rythme de mes périples.</li>
+                <li>Mon expérience au Québec ainsi que mes deux stages m'ont permis de m'adapter rapidement à de nouveaux environnements et aussi à développer de nouvelles compétences.</li>
+                <li>Durant ma formation au sein de l'IUT Informatique du Puy en Velay j'ai pu découvrir et approfondir certaines qualités en tant que développeur notamment sur la démarche eco-responsable, la gestion de projet ou encore en communication.</li>
+                <li>J'ai aussi pu travailler des compétences dans différents langages comme le C++ qui fut la ligne maitresse de notre formation mais aussi en MySQL, SQL et MongoDB pour ce qui concerne la création et la gestion de bases de données.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section Compétences -->
+      <section id="skills" class="skills">
+        <h2>Compétences</h2>
+        <div class="skills-list">
+          <span>Développement d'applications</span>
+          <span>Bases de données</span>
+          <span>Expérience internationale</span>
+          <span>Gestion de projets</span>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-number" data-target="1">0</div>
+            <p>Expérience internationale</p>
+          </div>
+          <div class="stat">
+            <div class="stat-number" data-target="3">0</div>
+            <p>Années d'études</p>
+          </div>
+          <div class="stat">
+            <div class="stat-number" data-target="2">0</div>
+            <p>Projets réalisés</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section Projets -->
+<section id="projects">
+  <h2>Mes Projets</h2>
+  <div class="project-gallery">
+    
+    <!-- Projet 1 -->
+    <article class="project-card" data-title="Last Dance"
+             data-description="Création de Last Dance, le platformer qui vous embarque dans l'univers de groupes de musique !"
+             data-video="thecure.png">
+      <img src="thecure.png" alt="Projet 1" />
+      <h3>Last Dance</h3>
+      <p>Création de Last Dance, le platformer qui vous embarque dans l'univers de groupes de musique !</p>
+    </article>
+
+    <!-- Projet 2 -->
+    <article class="project-card" data-title="Projet Particules"
+             data-description="Une application de détection de particules dans l'air pour imprimante 3D"
+             data-images="1728545918129.jpg,1728546146609.jpg,1728546359289.jpg,1728546425959.jpg,1728546503000.jpg"
+             data-details='
+              <h4>Contexte :</h4>
+              <ul>
+                <li><strong>Projet :</strong> Développement d&apos;une application Android couplée à un Raspberry Pi avec capteur de particules fines.</li>
+                <li><strong>Cadre :</strong> Réalisé dans le cadre d&apos;un projet universitaire lors de mon semestre d&apos;études au Canada.</li>
+                <li><strong>Objectif :</strong> Détecter le taux de particules dans une pièce en temps réel et alerter si un seuil est atteint.</li>
+                <li><strong>Client :</strong> Entreprise utilisant plusieurs imprimantes 3D émettant des particules fines.</li>
+              </ul>
+
+              <h4>Concept :</h4>
+              <p>
+                Cette application Android, en synergie avec un Raspberry Pi équipé d&apos;un capteur de particules fines, 
+                permet de surveiller en temps réel la qualité de l&apos;air dans une pièce. 
+              </p>
+              <p>
+                Le Raspberry Pi affiche en continu le taux de ppm (<em>parties par million</em>) sur un écran intégré, 
+                tandis que l&apos;application mobile fournit des alertes aux utilisateurs lorsqu&apos;un seuil critique est atteint. 
+                Ceci permet de garantir la sécurité des personnes travaillant dans des environnements où des imprimantes 3D 
+                émettent des particules potentiellement nocives.
+              </p>
+
+              <h4>Mon rôle :</h4>
+              <p>
+                Etablir la connexion entre la base de données et l&apos;application mobile.
+              </p>
+              <p>
+                Concevoir toute la partie graphique paramétrable du projet.
+              </p>
+              <p>
+                afficher un historique des données récoltées, paramétrer des filtres sur ces données.
+              </p>
+            '>
+           <!--<img src="" alt="Projet 2" />-->
+      <h3>Projet Particules</h3>
+      <p>Une application de détection de particules dans l'air pour imprimante 3D</p>
+    </article>
+  </div>
+</section>
+
+<!-- Modal détaillé -->
+<!-- Modal détaillé -->
+<div class="modal" id="projectModal">
+  <span class="close">&times;</span>
+  <div class="modal-content">
+
+    <h3 id="modalProjectTitle"></h3>
+    <p id="modalProjectDesc"></p>
+
+    <!-- Zone détails -->
+    <div id="modalProjectDetails" class="modal-details"></div>
+
+    <div id="modalImagesContainer"></div>
+
+
+    <!-- Vidéo -->
+    <iframe id="modalProjectVideo" width="100%" height="400" 
+            src="" title="Vidéo du projet"
+            frameborder="0" allow="accelerometer; autoplay; clipboard-write; 
+            encrypted-media; gyroscope; picture-in-picture" allowfullscreen 
+            style="display:none;">
+    </iframe>
+  </div>
+</div>
+
+
+    </main>
+
+    <!-- Section Contact -->
+    <section aria-label="Contact" id="contact">
+      <div class="container">
+        <article>
+          <hgroup>
+            <h2>Restons en contact</h2>
+            <h3>Abonnez-vous ou écrivez-moi directement</h3>
+          </hgroup>
+          <form class="grid">
+            <input
+              type="text"
+              id="firstname"
+              name="firstname"
+              placeholder="Votre prénom"
+              aria-label="Prénom"
+              required
+            />
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="Votre email"
+              aria-label="Email"
+              required
+            />
+            <button type="submit" onclick="event.preventDefault()">
+              Envoyer
+            </button>
+          </form>
+        </article>
+      </div>
+    </section>
+
+    <!-- Pied de page -->
+    <footer class="container">
+      <small>
+        <a href="#">Mentions légales</a> •
+        <a href="#">Politique de confidentialité</a>
+      </small>
+    </footer>
+
+    <!-- Modal -->
+    <div class="modal" id="modal">
+      <span class="close">&times;</span>
+      <img id="modal-img" src="" alt="Aperçu projet" />
+    </div>
+
+    <script>
+  const projectCards = document.querySelectorAll(".project-card");
+  const projectModal = document.getElementById("projectModal");
+  const modalVideo = document.getElementById("modalProjectVideo");
+  const modalTitle = document.getElementById("modalProjectTitle");
+  const modalDesc = document.getElementById("modalProjectDesc");
+  const modalClose = projectModal.querySelector(".close");
+  const modalDetails = document.getElementById("modalProjectDetails");
+
+  const modalImagesContainer = document.getElementById("modalImagesContainer");
+
+projectCards.forEach(card => {
+  card.addEventListener("click", () => {
+    modalTitle.innerText = card.dataset.title;
+    modalDesc.innerText = card.dataset.description;
+    modalDetails.innerHTML = card.dataset.details || "";
+
+    // Nettoyer le conteneur avant d'ajouter de nouvelles images
+    modalImagesContainer.innerHTML = "";
+
+    if (card.dataset.video) {
+      modalVideo.src = card.dataset.video;
+      modalVideo.style.display = "block";
+    } else {
+      modalVideo.style.display = "none";
+      modalVideo.src = "";
+
+      if (card.dataset.images) {
+        const images = card.dataset.images.split(",");
+        images.forEach(src => {
+          const img = document.createElement("img");
+          img.src = src.trim();
+          img.alt = card.dataset.title;
+          modalImagesContainer.appendChild(img);
+        });
+      } else if (card.dataset.img) {
+        const img = document.createElement("img");
+        img.src = card.dataset.img;
+        img.alt = card.dataset.title;
+        modalImagesContainer.appendChild(img);
+      }
+    }
+
+    projectModal.style.display = "flex";
+  });
+});
+
+
+  // Fermer modal
+  modalClose.addEventListener("click", () => {
+    projectModal.style.display = "none";
+    modalVideo.src = "";
+  });
+
+  projectModal.addEventListener("click", (e) => {
+    if (e.target === projectModal) {
+      projectModal.style.display = "none";
+      modalVideo.src = "";
+    }
+  });
+
+  // Animation chiffres
+  const counters = document.querySelectorAll(".stat-number");
+  const speed = 200;
+
+  const animateCounters = () => {
+    counters.forEach(counter => {
+      const updateCount = () => {
+        const target = +counter.getAttribute("data-target");
+        const count = +counter.innerText;
+
+        const increment = Math.ceil(target / speed);
+
+        if (count < target) {
+          counter.innerText = count + increment;
+          setTimeout(updateCount, 50);
+        } else {
+          counter.innerText = target;
+        }
+      };
+      updateCount();
+    });
+  };
+
+  let statsPlayed = false;
+  window.addEventListener("scroll", () => {
+    const statsSection = document.querySelector(".stats");
+    const sectionTop = statsSection.getBoundingClientRect().top;
+    if (!statsPlayed && sectionTop < window.innerHeight) {
+      animateCounters();
+      statsPlayed = true;
+    }
+  });
+</script>
+
+  </body>
+</html>
